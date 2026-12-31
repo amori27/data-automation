@@ -217,6 +217,7 @@ class TestPipeline:
         csv.write_text("date,amount,order_id\n2026-01-01,10,1")
         monkeypatch.setattr("src.core.config.settings.report_dir", str(tmp_path))
         path = run_pipeline(str(csv), recipient="boss@company.com")
+        assert path.endswith(".xlsx")
         mock_email.assert_called_once()
         assert "boss@company.com" in mock_email.call_args.kwargs["recipient"]
 
@@ -264,7 +265,7 @@ class TestSchemas:
 # FastAPI endpoints
 # ---------------------------------------------------------------------------
 
-from src.main import app
+from src.main import app  # noqa: E402
 
 client = TestClient(app)
 
